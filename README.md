@@ -72,7 +72,7 @@
 ## 🖼️ Aperçu
 
 <div align="center">
-<img src="https://via.placeholder.com/800x450/0a0a0f/6366f1?text=ProjectForge+Preview" alt="ProjectForge Preview" width="100%" />
+<img src="public/projectforge-preview.png" alt="ProjectForge Preview" width="100%" />
 </div>
 
 ---
