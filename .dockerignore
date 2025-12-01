@@ -1,0 +1,56 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-error.log*
+
+# Build outputs
+dist
+.angular
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage
+
+# Temporary files
+tmp
+temp
+*.tmp
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+
+# CI/CD config (not needed in image)
+.github
+.gitlab-ci.yml
+Jenkinsfile
+
+# Docker files (avoid recursive copy)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Development files
+*.spec.ts
+*.test.ts
+e2e
+cypress

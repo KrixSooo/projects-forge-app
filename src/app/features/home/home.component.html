@@ -1,0 +1,162 @@
+<main class="home">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__background">
+      <div class="hero__gradient"></div>
+      <div class="hero__grid"></div>
+    </div>
+
+    <div class="hero__content container">
+      <span class="hero__badge">✨ Nouveau — Version 1.0</span>
+
+      <h1 class="hero__title">
+        Créez des projets
+        <span class="hero__title-gradient">extraordinaires</span>
+      </h1>
+
+      <p class="hero__description">
+        ProjectForge est votre atelier interactif pour créer, gérer et présenter vos projets
+        techniques. Markdown, images, tags et plus encore.
+      </p>
+
+      <div class="hero__actions">
+        <a routerLink="/projects" class="btn btn--primary btn--lg">
+          Découvrir les projets
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a routerLink="/auth/register" class="btn btn--secondary btn--lg"> Créer un compte </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero__stats">
+        @for (stat of stats; track stat.label) {
+        <div class="hero__stat">
+          <span class="hero__stat-value">{{ stat.value }}</span>
+          <span class="hero__stat-label">{{ stat.label }}</span>
+        </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <div class="features__header">
+        <h2 class="features__title">Tout ce dont vous avez besoin</h2>
+        <p class="features__subtitle">Des outils puissants pour gérer vos projets de A à Z.</p>
+      </div>
+
+      <div class="features__grid">
+        @for (feature of features; track feature.title) {
+        <article class="feature-card">
+          <div class="feature-card__icon">
+            @switch (feature.icon) { @case ('edit') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            } @case ('tag') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"
+              />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+            } @case ('image') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <circle cx="8.5" cy="8.5" r="1.5" />
+              <polyline points="21 15 16 10 5 21" />
+            </svg>
+            } @case ('shield') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            } @case ('zap') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+            } @case ('responsive') {
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+              <line x1="12" y1="18" x2="12.01" y2="18" />
+            </svg>
+            } }
+          </div>
+          <h3 class="feature-card__title">{{ feature.title }}</h3>
+          <p class="feature-card__description">{{ feature.description }}</p>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="container">
+      <div class="cta__content">
+        <h2 class="cta__title">Prêt à commencer ?</h2>
+        <p class="cta__description">
+          Rejoignez des développeurs qui utilisent ProjectForge pour présenter leurs projets.
+        </p>
+        <div class="cta__actions">
+          <a routerLink="/auth/register" class="btn btn--primary btn--lg">
+            Créer un compte gratuit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

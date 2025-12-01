@@ -1,0 +1,37 @@
+@if (isAnimating()) {
+<div class="splash" [class.exiting]="isExiting()">
+  <div class="splash__content">
+    <!-- Animated Logo -->
+    <div class="splash__logo">
+      <svg
+        class="splash__logo-svg"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect class="splash__logo-bg" width="64" height="64" rx="16" />
+        <path
+          class="splash__logo-outer"
+          d="M16 24L32 16L48 24V40L32 48L16 40V24Z"
+          stroke-width="2.5"
+          fill="none"
+        />
+        <path class="splash__logo-inner" d="M32 28L40 32V40L32 44L24 40V32L32 28Z" />
+      </svg>
+    </div>
+
+    <!-- Brand Name -->
+    <h1 class="splash__title">
+      <span class="splash__title-text">ProjectForge</span>
+    </h1>
+
+    <!-- Loading Indicator -->
+    <div class="splash__loader">
+      <div class="splash__loader-bar"></div>
+    </div>
+
+    <!-- Tagline -->
+    <p class="splash__tagline">Créez. Gérez. Présentez.</p>
+  </div>
+</div>
+}

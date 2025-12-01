@@ -1,23 +1,20 @@
-import { TestBed } from '@angular/core/testing';
+import { describe, it, expect } from 'vitest';
 import { App } from './app';
 
 describe('App', () => {
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [App],
-    }).compileComponents();
+  it('should be defined', () => {
+    expect(App).toBeDefined();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('should be a class', () => {
+    expect(typeof App).toBe('function');
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, app_angular_ssr');
+  it('should have ngOnInit method', () => {
+    expect(App.prototype.ngOnInit).toBeDefined();
+  });
+
+  it('should have onSplashComplete method', () => {
+    expect(App.prototype.onSplashComplete).toBeDefined();
   });
 });

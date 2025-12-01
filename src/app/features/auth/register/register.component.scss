@@ -1,0 +1,44 @@
+@use '../login/login.component.scss';
+
+.auth-page {
+  &__password-strength {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+
+    &-bar {
+      display: flex;
+      gap: 4px;
+      flex: 1;
+    }
+
+    &-segment {
+      height: 4px;
+      flex: 1;
+      border-radius: 2px;
+      background: var(--color-bg-tertiary);
+      transition: background var(--transition-fast);
+    }
+
+    span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+  }
+
+  &__checkbox {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+
+    a {
+      color: var(--color-accent-primary);
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}

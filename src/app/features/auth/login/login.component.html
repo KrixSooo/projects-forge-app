@@ -1,0 +1,179 @@
+<main class="auth-page">
+  <div class="auth-page__container">
+    <!-- Left Panel - Form -->
+    <div class="auth-page__form-panel">
+      <a routerLink="/" class="auth-page__logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#auth-logo-gradient)" />
+          <path
+            d="M8 12L16 8L24 12V20L16 24L8 20V12Z"
+            stroke="white"
+            stroke-width="2"
+            fill="none"
+          />
+          <path d="M16 14L20 16V20L16 22L12 20V16L16 14Z" fill="white" />
+          <defs>
+            <linearGradient
+              id="auth-logo-gradient"
+              x1="0"
+              y1="0"
+              x2="32"
+              y2="32"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#6366f1" />
+              <stop offset="1" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>ProjectForge</span>
+      </a>
+
+      <div class="auth-page__form-wrapper">
+        <h1 class="auth-page__title">Connexion</h1>
+        <p class="auth-page__subtitle">Bienvenue ! Connectez-vous pour accéder à votre compte.</p>
+
+        @if (errorMessage()) {
+        <div class="auth-page__error" role="alert">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          {{ errorMessage() }}
+        </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-page__form">
+          <!-- Email -->
+          <div class="auth-page__field">
+            <label for="email" class="auth-page__label">Email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="input"
+              [class.input--error]="
+                loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+              "
+              placeholder="votre@email.com"
+              autocomplete="email"
+            />
+            @if (getErrorMessage('email')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('email') }}</span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="auth-page__field">
+            <label for="password" class="auth-page__label">Mot de passe</label>
+            <div class="auth-page__password-wrapper">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                id="password"
+                formControlName="password"
+                class="input"
+                [class.input--error]="
+                  loginForm.get('password')?.invalid && loginForm.get('password')?.touched
+                "
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="auth-page__password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="
+                  showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                "
+              >
+                @if (showPassword()) {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+                } @else {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                }
+              </button>
+            </div>
+            @if (getErrorMessage('password')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('password') }}</span>
+            }
+          </div>
+
+          <!-- Remember Me & Forgot -->
+          <div class="auth-page__options">
+            <label class="auth-page__checkbox">
+              <input type="checkbox" formControlName="rememberMe" />
+              <span>Se souvenir de moi</span>
+            </label>
+            <a routerLink="/auth/forgot-password" class="auth-page__forgot">
+              Mot de passe oublié ?
+            </a>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn--primary btn--lg auth-page__submit"
+            [disabled]="isSubmitting()"
+          >
+            @if (isSubmitting()) {
+            <span class="auth-page__spinner"></span>
+            Connexion... } @else { Se connecter }
+          </button>
+        </form>
+
+        <!-- Demo Credentials -->
+        <div class="auth-page__demo">
+          <p>Compte démo : <code>demo&#64;projectforge.dev</code> / <code>demo123</code></p>
+        </div>
+
+        <!-- Register Link -->
+        <p class="auth-page__switch">
+          Pas encore de compte ?
+          <a routerLink="/auth/register">Créer un compte</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Panel - Visual -->
+    <div class="auth-page__visual-panel">
+      <div class="auth-page__visual-content">
+        <div class="auth-page__visual-decoration"></div>
+        <h2>Gérez vos projets<br />avec style</h2>
+        <p>
+          ProjectForge vous offre tous les outils pour créer, organiser et présenter vos projets
+          techniques.
+        </p>
+      </div>
+    </div>
+  </div>
+</main>

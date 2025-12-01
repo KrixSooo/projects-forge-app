@@ -1,0 +1,266 @@
+<main class="auth-page">
+  <div class="auth-page__container">
+    <!-- Left Panel - Form -->
+    <div class="auth-page__form-panel">
+      <a routerLink="/" class="auth-page__logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="8" fill="url(#reg-logo-gradient)" />
+          <path
+            d="M8 12L16 8L24 12V20L16 24L8 20V12Z"
+            stroke="white"
+            stroke-width="2"
+            fill="none"
+          />
+          <path d="M16 14L20 16V20L16 22L12 20V16L16 14Z" fill="white" />
+          <defs>
+            <linearGradient
+              id="reg-logo-gradient"
+              x1="0"
+              y1="0"
+              x2="32"
+              y2="32"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stop-color="#6366f1" />
+              <stop offset="1" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>ProjectForge</span>
+      </a>
+
+      <div class="auth-page__form-wrapper">
+        <h1 class="auth-page__title">Créer un compte</h1>
+        <p class="auth-page__subtitle">Rejoignez ProjectForge pour gérer vos projets.</p>
+
+        @if (errorMessage()) {
+        <div class="auth-page__error" role="alert">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          {{ errorMessage() }}
+        </div>
+        }
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-page__form">
+          <!-- Name -->
+          <div class="auth-page__field">
+            <label for="name" class="auth-page__label">Nom complet</label>
+            <input
+              type="text"
+              id="name"
+              formControlName="name"
+              class="input"
+              [class.input--error]="
+                registerForm.get('name')?.invalid && registerForm.get('name')?.touched
+              "
+              placeholder="Votre nom"
+              autocomplete="name"
+            />
+            @if (getErrorMessage('name')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('name') }}</span>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="auth-page__field">
+            <label for="email" class="auth-page__label">Email</label>
+            <input
+              type="email"
+              id="email"
+              formControlName="email"
+              class="input"
+              [class.input--error]="
+                registerForm.get('email')?.invalid && registerForm.get('email')?.touched
+              "
+              placeholder="votre@email.com"
+              autocomplete="email"
+            />
+            @if (getErrorMessage('email')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('email') }}</span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="auth-page__field">
+            <label for="password" class="auth-page__label">Mot de passe</label>
+            <div class="auth-page__password-wrapper">
+              <input
+                [type]="showPassword() ? 'text' : 'password'"
+                id="password"
+                formControlName="password"
+                class="input"
+                [class.input--error]="
+                  registerForm.get('password')?.invalid && registerForm.get('password')?.touched
+                "
+                placeholder="••••••••"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="auth-page__password-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="
+                  showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'
+                "
+              >
+                @if (showPassword()) {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+                } @else {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                }
+              </button>
+            </div>
+            <!-- Password Strength Indicator -->
+            @if (registerForm.get('password')?.value) {
+            <div class="auth-page__password-strength">
+              <div class="auth-page__password-strength-bar">
+                @for (i of [0, 1, 2, 3, 4]; track i) {
+                <div
+                  class="auth-page__password-strength-segment"
+                  [style.background]="
+                    i < getPasswordStrength().level
+                      ? getPasswordStrength().color
+                      : 'var(--color-bg-tertiary)'
+                  "
+                ></div>
+                }
+              </div>
+              <span [style.color]="getPasswordStrength().color">
+                {{ getPasswordStrength().text }}
+              </span>
+            </div>
+            } @if (getErrorMessage('password')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('password') }}</span>
+            }
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="auth-page__field">
+            <label for="confirmPassword" class="auth-page__label">Confirmer le mot de passe</label>
+            <div class="auth-page__password-wrapper">
+              <input
+                [type]="showConfirmPassword() ? 'text' : 'password'"
+                id="confirmPassword"
+                formControlName="confirmPassword"
+                class="input"
+                [class.input--error]="
+                  registerForm.get('confirmPassword')?.invalid &&
+                  registerForm.get('confirmPassword')?.touched
+                "
+                placeholder="••••••••"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="auth-page__password-toggle"
+                (click)="toggleConfirmPassword()"
+              >
+                @if (showConfirmPassword()) {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+                } @else {
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                }
+              </button>
+            </div>
+            @if (getErrorMessage('confirmPassword')) {
+            <span class="auth-page__field-error">{{ getErrorMessage('confirmPassword') }}</span>
+            }
+          </div>
+
+          <!-- Accept Terms -->
+          <label class="auth-page__checkbox">
+            <input type="checkbox" formControlName="acceptTerms" />
+            <span>
+              J'accepte les <a routerLink="/legal" target="_blank">conditions d'utilisation</a> et
+              la <a routerLink="/privacy" target="_blank">politique de confidentialité</a>
+            </span>
+          </label>
+          @if (registerForm.get('acceptTerms')?.invalid && registerForm.get('acceptTerms')?.touched)
+          {
+          <span class="auth-page__field-error">Vous devez accepter les conditions</span>
+          }
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn--primary btn--lg auth-page__submit"
+            [disabled]="isSubmitting()"
+          >
+            @if (isSubmitting()) {
+            <span class="auth-page__spinner"></span>
+            Création... } @else { Créer mon compte }
+          </button>
+        </form>
+
+        <!-- Login Link -->
+        <p class="auth-page__switch">
+          Déjà un compte ?
+          <a routerLink="/auth/login">Se connecter</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Panel - Visual -->
+    <div class="auth-page__visual-panel">
+      <div class="auth-page__visual-content">
+        <div class="auth-page__visual-decoration"></div>
+        <h2>Créez des projets<br />extraordinaires</h2>
+        <p>Rejoignez notre communauté de développeurs et partagez vos réalisations techniques.</p>
+      </div>
+    </div>
+  </div>
+</main>
